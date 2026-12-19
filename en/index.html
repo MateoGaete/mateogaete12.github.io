@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="AlimentAI privacy policy and terms of service: AI-powered nutrition tracking." />
+  <meta name="theme-color" content="#C9A06A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Legal — AlimentAI</title>
+  <link rel="alternate" hreflang="es" href="https://mateogaete.github.io/mateogaete12.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://mateogaete.github.io/mateogaete12.github.io/en/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A06A;
+      --gold-light: #E5D4B8;
+      --gold-deep: #B8956E;
+      --cream: #FFF5EA;
+      --peach: #FFE8CC;
+      --ink: #1C1C1C;
+      --ink-soft: #6E6E6E;
+      --ink-muted: #9A9A9A;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --stroke: rgba(201, 160, 106, 0.22);
+      --shadow: 0 24px 80px -20px rgba(28, 28, 28, 0.14);
+      --shadow-glow: 0 0 120px -30px rgba(201, 160, 106, 0.45);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --nav-h: 72px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--cream);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ─── Ambient canvas ─── */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient__mesh {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(255, 232, 204, 0.95) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 20%, rgba(229, 212, 184, 0.7) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 70% at 50% 90%, rgba(201, 160, 106, 0.25) 0%, transparent 55%),
+        linear-gradient(165deg, #FFFDF9 0%, var(--cream) 40%, #FFFFFF 100%);
+      animation: mesh-drift 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes mesh-drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-2%, 1.5%) scale(1.04); }
+    }
+
+    .ambient__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: orb-float 18s var(--ease-out) infinite alternate;
+    }
+
+    .ambient__orb--1 {
+      width: min(520px, 70vw);
+      height: min(520px, 70vw);
+      top: -12%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(201, 160, 106, 0.5), transparent 70%);
+    }
+
+    .ambient__orb--2 {
+      width: min(400px, 55vw);
+      height: min(400px, 55vw);
+      bottom: 5%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(255, 232, 204, 0.8), transparent 70%);
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    @keyframes orb-float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(24px, -18px); }
+    }
+
+    .ambient__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ─── Progress bar ─── */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+      box-shadow: 0 0 20px rgba(201, 160, 106, 0.6);
+      transition: width 0.08s linear;
+    }
+
+    /* ─── Nav ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+      transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), backdrop-filter 0.4s;
+    }
+
+    .nav.is-scrolled {
+      background: var(--surface-strong);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--stroke);
+      box-shadow: 0 8px 32px -12px rgba(28, 28, 28, 0.08);
+    }
+
+    .nav__inner {
+      width: min(1100px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand__mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255,255,255,0.5);
+      font-size: 1.1rem;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand__name span {
+      background: linear-gradient(120deg, var(--gold-deep), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav__tabs {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav__tab {
+      position: relative;
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.25s;
+      white-space: nowrap;
+    }
+
+    .nav__tab:hover { color: var(--ink); }
+
+    .nav__tab.is-active {
+      color: var(--ink);
+      background: white;
+      box-shadow: 0 4px 16px -4px rgba(28, 28, 28, 0.12);
+    }
+
+    .nav__contact {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.5);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+      display: none;
+    }
+
+    .nav__contact:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -8px rgba(201, 160, 106, 0.4);
+    }
+
+    @media (min-width: 720px) {
+      .nav__contact { display: inline-flex; }
+    }
+
+    /* ─── Layout ─── */
+    .page {
+      position: relative;
+      z-index: 1;
+      padding-top: calc(var(--nav-h) + 32px);
+    }
+
+    .hero {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 48px 24px 56px;
+      text-align: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--stroke);
+      margin-bottom: 24px;
+      animation: fade-up 0.8s var(--ease-out) both;
+    }
+
+    .hero__badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      animation: fade-up 0.8s 0.1s var(--ease-out) both;
+    }
+
+    .hero__title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-deep);
+    }
+
+    .hero__lead {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      font-weight: 500;
+      animation: fade-up 0.8s 0.2s var(--ease-out) both;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      animation: fade-up 0.8s 0.3s var(--ease-out) both;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface-strong);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-chip strong { color: var(--ink); font-weight: 700; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Main grid ─── */
+    .main {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 0 24px 100px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 960px) {
+      .main {
+        grid-template-columns: 240px 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+    }
+
+    /* ─── Sidebar TOC ─── */
+    .toc {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .toc {
+        display: block;
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+      }
+    }
+
+    .toc__card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .toc__label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .toc__list { list-style: none; }
+
+    .toc__link {
+      display: block;
+      padding: 8px 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      padding-left: 12px;
+      margin-left: -12px;
+      transition: color 0.2s, border-color 0.2s, padding-left 0.25s var(--ease-out);
+    }
+
+    .toc__link:hover,
+    .toc__link.is-active {
+      color: var(--gold-deep);
+      border-left-color: var(--gold);
+      padding-left: 16px;
+    }
+
+    .toc__divider {
+      height: 1px;
+      background: var(--stroke);
+      margin: 16px 0;
+    }
+
+    /* ─── Legal cards ─── */
+    .legal-stack { display: flex; flex-direction: column; gap: 40px; }
+
+    .legal-doc {
+      background: var(--surface-strong);
+      border: 1px solid var(--stroke);
+      border-radius: calc(var(--radius) + 4px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow), var(--shadow-glow);
+      overflow: hidden;
+      scroll-margin-top: calc(var(--nav-h) + 20px);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .legal-doc.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .legal-doc__header {
+      padding: 36px 32px 28px;
+      background: linear-gradient(135deg, rgba(255, 232, 204, 0.35) 0%, rgba(255, 255, 255, 0) 60%);
+      border-bottom: 1px solid var(--stroke);
+      position: relative;
+    }
+
+    .legal-doc__header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 32px;
+      right: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    .legal-doc__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--peach), var(--gold-light));
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .legal-doc__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .legal-doc__subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .legal-doc__body {
+      padding: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .legal-doc__header { padding: 28px 22px 22px; }
+      .legal-doc__body { padding: 24px 22px; }
+    }
+
+    .section {
+      margin-bottom: 36px;
+      scroll-margin-top: calc(var(--nav-h) + 24px);
+    }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section__head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section__num {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      background: rgba(201, 160, 106, 0.12);
+      border-radius: 10px;
+    }
+
+    .section h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section p,
+    .section li {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .section p { margin-bottom: 12px; }
+    .section p:last-child { margin-bottom: 0; }
+
+    .section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .section li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      box-shadow: 0 0 0 3px rgba(201, 160, 106, 0.15);
+    }
+
+    .section strong { color: var(--ink); font-weight: 700; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(229, 212, 184, 0.35), rgba(255, 245, 234, 0.8));
+      border: 1px solid var(--stroke);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .callout strong { color: var(--gold-deep); }
+
+    a {
+      color: var(--gold-deep);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(184, 149, 110, 0.35);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 0 24px 48px;
+    }
+
+    .footer__card {
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, var(--ink) 0%, #2a2520 100%);
+      color: rgba(255, 255, 255, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer__card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 160, 106, 0.25), transparent);
+    }
+
+    .footer__card > * { position: relative; z-index: 1; }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .footer__logo span { color: var(--gold); }
+
+    .footer__text {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: white;
+      border: none;
+      box-shadow: 0 12px 32px -8px rgba(201, 160, 106, 0.5);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .footer__legal {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__mesh"></div>
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" role="presentation"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top">
+        <div class="brand__mark" aria-hidden="true">🥗</div>
+        <span class="brand__name">Aliment<span>AI</span></span>
+      </a>
+      <nav class="nav__tabs" aria-label="Legal sections">
+        <a class="nav__tab is-active" href="#privacy" data-section="privacy">Privacy</a>
+        <a class="nav__tab" href="#terms" data-section="terms">Terms</a>
+      </nav>
+      <a class="nav__contact" href="mailto:soporte@alimentai.app">soporte@alimentai.app</a>
+    </div>
+  </header>
+
+  <div class="page" id="top">
+    <section class="hero">
+      <div class="hero__badge">Legal · App Store &amp; Google Play</div>
+      <h1 class="hero__title">Your trust,<br /><em>in writing.</em></h1>
+      <p class="hero__lead">
+        Privacy policy and terms of service for AlimentAI, the AI-powered nutrition tracker for iPhone and Android. Subscriptions renew automatically at the end of each period of the plan you choose.
+      </p>
+      <div class="hero__meta">
+        <span class="meta-chip"><strong>App</strong> AlimentAI</span>
+        <span class="meta-chip"><strong>ID</strong> com.davidg.alimentai</span>
+        <span class="meta-chip"><strong>Updated</strong> December 2026</span>
+        <a class="meta-chip" href="../?lang=es" hreflang="es" lang="es">Versión en español</a>
+      </div>
+    </section>
+
+    <div class="main">
+      <aside class="toc" aria-label="Contents">
+        <div class="toc__card">
+          <p class="toc__label">Privacy</p>
+          <ul class="toc__list" id="tocPrivacy">
+            <li><a class="toc__link" href="#p1">Data we collect</a></li>
+            <li><a class="toc__link" href="#p2">How we use it</a></li>
+            <li><a class="toc__link" href="#p3">Third parties</a></li>
+            <li><a class="toc__link" href="#p4">Permissions</a></li>
+            <li><a class="toc__link" href="#p5">Retention</a></li>
+            <li><a class="toc__link" href="#p6">Your rights</a></li>
+          </ul>
+          <div class="toc__divider"></div>
+          <p class="toc__label">Terms</p>
+          <ul class="toc__list" id="tocTerms">
+            <li><a class="toc__link" href="#t1">The service</a></li>
+            <li><a class="toc__link" href="#t2">Account</a></li>
+            <li><a class="toc__link" href="#t3">Subscriptions</a></li>
+            <li><a class="toc__link" href="#t4">AI and health</a></li>
+            <li><a class="toc__link" href="#t5">Liability</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="legal-stack">
+        <!-- ═══ PRIVACY ═══ -->
+        <article class="legal-doc" id="privacy">
+          <header class="legal-doc__header">
+            <div class="legal-doc__icon" aria-hidden="true">🔒</div>
+            <h2 class="legal-doc__title">Privacy policy</h2>
+            <p class="legal-doc__subtitle">How we collect, use and protect your information in AlimentAI.</p>
+          </header>
+          <div class="legal-doc__body">
+            <p>This policy explains how AlimentAI ("we", "the app") handles your information when you use our nutrition tracking app with artificial intelligence features. By using the app, you confirm that you have read this policy.</p>
+
+            <div class="section" id="p1">
+              <div class="section__head">
+                <span class="section__num">01</span>
+                <h3>Data we collect</h3>
+              </div>
+              <ul>
+                <li><strong>Account:</strong> user ID, email address, display name and profile photo when you sign up with Google, Apple or email.</li>
+                <li><strong>Nutrition profile:</strong> age, sex, weight, height, goals, activity level, food preferences, and the calorie and macronutrient targets from the initial questionnaire.</li>
+                <li><strong>Meals and progress:</strong> meal photos, AI-generated nutrition estimates, dates, notes, water intake and the weights you log.</li>
+                <li><strong>Products:</strong> barcodes and photos of the product labels you scan. When you add a product that is not in our catalog yet, its name and nutrition facts (never your personal data) are saved to a shared catalog that other users can see.</li>
+                <li><strong>AI assistant:</strong> the messages you send to the nutrition coach chat.</li>
+                <li><strong>Voice:</strong> when you tap Dictate, your phone's speech recognition (Apple or Google) turns your voice into text. We only receive the text, never the audio.</li>
+                <li><strong>Device and usage:</strong> technical identifiers, your device's notification token, diagnostic logs and app usage analytics through Firebase Analytics. We do not use the advertising ID and we do not track you across other apps or websites.</li>
+                <li><strong>Purchases:</strong> your subscription status through the Apple App Store or Google Play. We never receive or store your full payment card details.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="p2">
+              <div class="section__head">
+                <span class="section__num">02</span>
+                <h3>How we use your data</h3>
+              </div>
+              <ul>
+                <li>Build and show your nutrition plan and your daily tracking.</li>
+                <li>Analyze meal photos, descriptions and labels, and estimate their nutrition with AI models (Google Gemini, processed on Firebase Cloud Functions).</li>
+                <li>Answer your questions in the AI nutrition chat.</li>
+                <li>Manage sign-in, subscriptions, optional notifications and support.</li>
+                <li>Improve the stability of the app and comply with legal obligations.</li>
+              </ul>
+              <div class="callout">
+                <strong>Important:</strong> calorie and macro estimates are approximate. They are not a medical diagnosis or treatment.
+              </div>
+            </div>
+
+            <div class="section" id="p3">
+              <div class="section__head">
+                <span class="section__num">03</span>
+                <h3>Third-party services</h3>
+              </div>
+              <p>We share data with providers that help us run the app, each limited to its role:</p>
+              <ul>
+                <li><strong>Firebase</strong> (Google): authentication, Firestore, Cloud Storage, Cloud Functions, Cloud Messaging and Analytics.</li>
+                <li><strong>Google Sign-In</strong> and <strong>Sign in with Apple</strong> for signing in.</li>
+                <li><strong>Superwall</strong> to show the paywall and manage subscriptions.</li>
+                <li><strong>Apple App Store</strong> and <strong>Google Play</strong> to process payments.</li>
+                <li><strong>Google Gemini</strong> to analyze images and power the assistant's answers.</li>
+                <li><strong>Open Food Facts</strong> to look up products by barcode (only the barcode is sent).</li>
+              </ul>
+              <p>Each provider processes data under its own privacy policy. We do not sell your personal information.</p>
+            </div>
+
+            <div class="section" id="p4">
+              <div class="section__head">
+                <span class="section__num">04</span>
+                <h3>Permissions on your phone</h3>
+              </div>
+              <ul>
+                <li><strong>Camera and photos:</strong> to take or choose pictures of your meals and labels and analyze them with AI. We only access them when you allow it.</li>
+                <li><strong>Microphone and speech recognition:</strong> only when you tap Dictate to describe a meal with your voice.</li>
+                <li><strong>Notifications:</strong> optional reminders and coach messages. You can turn them off in the app or in your phone's settings.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="p5">
+              <div class="section__head">
+                <span class="section__num">05</span>
+                <h3>Retention and deletion</h3>
+              </div>
+              <p>We keep your data while your account is active. You can delete your account from <strong>Profile → Delete account</strong>. This erases your profile, meals, photos and related data from our servers through Firebase Cloud Functions.</p>
+            </div>
+
+            <div class="section" id="p6">
+              <div class="section__head">
+                <span class="section__num">06</span>
+                <h3>Your rights, security and children</h3>
+              </div>
+              <p>You can access, correct or delete your information in the app, by deleting your account, or by writing to <a href="mailto:soporte@alimentai.app">soporte@alimentai.app</a>. Depending on where you live (for example, the EU/EEA under the GDPR, or California under the CCPA/CPRA), you may have additional rights, such as knowing what data we hold about you. We will respond to those requests.</p>
+              <p><strong>Health-related data:</strong> your weight, height, age, sex, goals and meals may be considered health data in some places. We use them only to provide the features you ask for, we do not sell them, and we share them only with the providers listed above to run the app. You can delete them at any time by deleting your account.</p>
+              <p>We use reasonable technical measures (encrypted HTTPS/TLS connections and Firebase access rules). No system is 100% secure.</p>
+              <p>AlimentAI is not directed to children under 13. We do not knowingly collect data from children.</p>
+              <p>We may update this policy. The current version will always be published on this page with its revision date.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ TERMS ═══ -->
+        <article class="legal-doc" id="terms">
+          <header class="legal-doc__header">
+            <div class="legal-doc__icon" aria-hidden="true">📜</div>
+            <h2 class="legal-doc__title">Terms of service</h2>
+            <p class="legal-doc__subtitle">Conditions for using AlimentAI on iPhone and Android.</p>
+          </header>
+          <div class="legal-doc__body">
+            <p>By downloading, signing up for or using AlimentAI, you agree to these terms. If you do not agree, do not use the app.</p>
+
+            <div class="section" id="t1">
+              <div class="section__head">
+                <span class="section__num">01</span>
+                <h3>The service</h3>
+              </div>
+              <p>AlimentAI offers nutrition tracking tools, AI estimates of calories and macronutrients from photos, descriptions and labels, a personalized plan based on your profile, and a conversational assistant. The content is <strong>for general information only</strong> and does not replace advice, diagnosis or treatment from a health professional.</p>
+            </div>
+
+            <div class="section" id="t2">
+              <div class="section__head">
+                <span class="section__num">02</span>
+                <h3>Account and eligibility</h3>
+              </div>
+              <p>You must give accurate information in the initial questionnaire. You are responsible for the activity on your account and for keeping your credentials safe. You must be at least 13 years old (or the minimum age required in your country) to use the app. You can delete your account at any time from the app.</p>
+            </div>
+
+            <div class="section" id="t3">
+              <div class="section__head">
+                <span class="section__num">03</span>
+                <h3>Subscriptions and payments</h3>
+              </div>
+              <p>Premium features are billed as an auto-renewable subscription through the <strong>Apple App Store</strong> or <strong>Google Play</strong>. Payment is charged to your Apple ID or Google account. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period.</p>
+              <p>Manage or cancel it on iPhone in <strong>Settings → your name → Subscriptions</strong>, or on Android in the <strong>Google Play Store → Payments &amp; subscriptions → Subscriptions</strong>. You can restore purchases from the app. Refunds follow Apple's and Google's policies.</p>
+            </div>
+
+            <div class="section" id="t4">
+              <div class="section__head">
+                <span class="section__num">04</span>
+                <h3>AI use and conduct</h3>
+              </div>
+              <ul>
+                <li>Do not use the app for illegal purposes, to abuse the assistant, to upload offensive content or to get around technical or subscription limits.</li>
+                <li>Nutrition estimates can be wrong. Check important information with reliable sources or a professional.</li>
+                <li>You keep the rights to the content you upload (such as meal photos). You give us a limited license to process it and show you the results within the service.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="t5">
+              <div class="section__head">
+                <span class="section__num">05</span>
+                <h3>Ownership, liability and law</h3>
+              </div>
+              <p>AlimentAI, its brand, design and software belong to us or are licensed to us. The app is provided "as is". We do not guarantee that AI-generated estimates are always accurate.</p>
+              <p>To the extent permitted by law, we are not liable for indirect damages arising from the use of the app. Nothing in these terms limits mandatory consumer rights in your jurisdiction.</p>
+              <p>We may suspend access if you break these terms. These terms are governed by the laws of your country of residence, without prejudice to mandatory consumer protection rules.</p>
+              <p>Questions: <a href="mailto:soporte@alimentai.app">soporte@alimentai.app</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__card">
+        <p class="footer__logo">Aliment<span>AI</span></p>
+        <p class="footer__text">Smart nutrition in your pocket. Clear legal terms for the App Store, Google Play and you.</p>
+        <div class="footer__actions">
+          <a class="btn btn--primary" href="mailto:soporte@alimentai.app">Contact support</a>
+          <a class="btn btn--ghost" href="#privacy">Privacy</a>
+          <a class="btn btn--ghost" href="#terms">Terms</a>
+        </div>
+        <p class="footer__legal">© 2026 AlimentAI · com.davidg.alimentai · Informational document; not legal advice.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const nav = document.getElementById("nav");
+      const progress = document.getElementById("scrollProgress");
+      const docs = document.querySelectorAll(".legal-doc");
+      const navTabs = document.querySelectorAll(".nav__tab");
+      const tocLinks = document.querySelectorAll(".toc__link");
+      const sections = document.querySelectorAll(".section[id]");
+
+      function onScroll() {
+        const y = window.scrollY;
+        nav.classList.toggle("is-scrolled", y > 24);
+
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = h > 0 ? (y / h) * 100 + "%" : "0%";
+
+        const priv = document.getElementById("privacy");
+        const terms = document.getElementById("terms");
+        if (priv && terms) {
+          const mid = priv.getBoundingClientRect().top + priv.offsetHeight * 0.5;
+          navTabs.forEach((t) => {
+            const sec = t.dataset.section;
+            t.classList.toggle("is-active", sec === "terms" ? mid < 0 : mid >= 0);
+          });
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const revealObs = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      );
+      docs.forEach((d) => revealObs.observe(d));
+
+      const tocObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              tocLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + e.target.id));
+            }
+          });
+        },
+        { threshold: 0.35, rootMargin: "-30% 0px -55% 0px" }
+      );
+      sections.forEach((s) => tocObs.observe(s));
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          setTimeout(onScroll, 400);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

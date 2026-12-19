@@ -7,6 +7,19 @@
   <meta name="theme-color" content="#C9A06A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Legal — AlimentAI</title>
+  <link rel="alternate" hreflang="es" href="https://mateogaete.github.io/mateogaete12.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://mateogaete.github.io/mateogaete12.github.io/en/" />
+  <script>
+    // Navegador en otro idioma: versión en inglés, salvo que se haya elegido
+    // el español (enlace «Versión en español» o la app en español, ?lang=es).
+    (function () {
+      var langs = navigator.languages || [navigator.language || ''];
+      var first = String(langs[0] || '').toLowerCase();
+      if (first.indexOf('es') !== 0 && location.search.indexOf('lang=es') === -1) {
+        location.replace('en/' + location.hash);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -722,15 +735,16 @@
 
   <div class="page" id="top">
     <section class="hero">
-      <div class="hero__badge">Documentación legal · App Store</div>
+      <div class="hero__badge">Documentación legal · App Store y Google Play</div>
       <h1 class="hero__title">Tu confianza,<br /><em>por escrito.</em></h1>
       <p class="hero__lead">
-        Política de privacidad y términos de servicio de AlimentAI — seguimiento nutricional con inteligencia artificial para iOS. Las suscripciones se renuevan automaticamente al plazo del plan seleccionado.
+        Política de privacidad y términos de servicio de AlimentAI — seguimiento nutricional con inteligencia artificial para iPhone y Android. Las suscripciones se renuevan automáticamente al final de cada periodo del plan que elijas.
       </p>
       <div class="hero__meta">
         <span class="meta-chip"><strong>App</strong> AlimentAI</span>
         <span class="meta-chip"><strong>ID</strong> com.davidg.alimentai</span>
-        <span class="meta-chip"><strong>Actualizado</strong> junio 2026</span>
+        <span class="meta-chip"><strong>Actualizado</strong> diciembre 2026</span>
+        <a class="meta-chip" href="en/" hreflang="en" lang="en">English version</a>
       </div>
     </section>
 
@@ -742,7 +756,7 @@
             <li><a class="toc__link" href="#p1">Datos recopilados</a></li>
             <li><a class="toc__link" href="#p2">Uso de datos</a></li>
             <li><a class="toc__link" href="#p3">Terceros</a></li>
-            <li><a class="toc__link" href="#p4">Permisos iOS</a></li>
+            <li><a class="toc__link" href="#p4">Permisos</a></li>
             <li><a class="toc__link" href="#p5">Conservación</a></li>
             <li><a class="toc__link" href="#p6">Tus derechos</a></li>
           </ul>
@@ -775,12 +789,14 @@
                 <h3>Datos que recopilamos</h3>
               </div>
               <ul>
-                <li><strong>Cuenta:</strong> identificador de usuario, correo electrónico (si lo proporciona tu proveedor de inicio de sesión), nombre para mostrar y foto de perfil al registrarte con Google o Apple.</li>
-                <li><strong>Perfil nutricional:</strong> edad, peso, altura, objetivos, nivel de actividad, preferencias y metas de calorías y macronutrientes del cuestionario inicial.</li>
-                <li><strong>Comidas:</strong> fotografías de comidas, estimaciones nutricionales generadas por IA, fechas, hidratación y notas asociadas.</li>
+                <li><strong>Cuenta:</strong> identificador de usuario, correo electrónico (si lo proporciona tu proveedor de inicio de sesión), nombre para mostrar y foto de perfil al registrarte con Google, Apple o correo.</li>
+                <li><strong>Perfil nutricional:</strong> edad, sexo, peso, altura, objetivos, nivel de actividad, preferencias y metas de calorías y macronutrientes del cuestionario inicial.</li>
+                <li><strong>Comidas y progreso:</strong> fotografías de comidas, estimaciones nutricionales generadas por IA, fechas, hidratación, notas asociadas y los pesos que registras.</li>
+                <li><strong>Productos:</strong> códigos de barras y fotos de las etiquetas que escaneas. Si agregas un producto que aún no está en nuestro catálogo, su nombre y su información nutricional (nunca tus datos personales) quedan en un catálogo compartido que otros usuarios pueden ver.</li>
                 <li><strong>Asistente IA:</strong> mensajes que envías al coach nutricional conversacional.</li>
-                <li><strong>Dispositivo y uso:</strong> identificadores técnicos, registros de diagnóstico y, si lo autorizas en iOS (App Tracking Transparency), datos de atribución y analítica mediante AppsFlyer.</li>
-                <li><strong>Compras:</strong> estado de suscripción gestionado por Apple App Store; no almacenamos datos completos de tarjeta de pago.</li>
+                <li><strong>Voz:</strong> cuando tocas Dictar, el reconocimiento de voz de tu teléfono (Apple o Google) convierte tu voz en texto. Solo recibimos el texto, nunca el audio.</li>
+                <li><strong>Dispositivo y uso:</strong> identificadores técnicos, el token de notificaciones de tu dispositivo, registros de diagnóstico y analítica de uso mediante Firebase Analytics. No usamos el ID de publicidad ni te rastreamos en otras apps o sitios web.</li>
+                <li><strong>Compras:</strong> estado de suscripción gestionado por Apple App Store o Google Play; no almacenamos datos completos de tarjeta de pago.</li>
               </ul>
             </div>
 
@@ -791,7 +807,7 @@
               </div>
               <ul>
                 <li>Personalizar y mostrar tu plan nutricional y el seguimiento diario.</li>
-                <li>Analizar fotos de comidas y generar estimaciones con modelos de IA (Google Gemini, procesado en Firebase Cloud Functions).</li>
+                <li>Analizar fotos, descripciones y etiquetas de comidas y generar estimaciones con modelos de IA (Google Gemini, procesado en Firebase Cloud Functions).</li>
                 <li>Responder consultas en el chat nutricional con IA.</li>
                 <li>Gestionar autenticación, suscripciones, notificaciones opcionales y soporte.</li>
                 <li>Mejorar la estabilidad de la app y cumplir obligaciones legales.</li>
@@ -808,24 +824,25 @@
               </div>
               <p>Compartimos datos con proveedores que nos ayudan a operar la app, siempre bajo acuerdos de tratamiento acordes a su función:</p>
               <ul>
-                <li><strong>Firebase</strong> (Google): autenticación, Firestore, Cloud Storage, Cloud Functions y mensajería.</li>
+                <li><strong>Firebase</strong> (Google): autenticación, Firestore, Cloud Storage, Cloud Functions, mensajería y Analytics.</li>
                 <li><strong>Google Sign-In</strong> y <strong>Sign in with Apple</strong> para inicio de sesión.</li>
                 <li><strong>Superwall</strong> para presentación de paywall y gestión de suscripciones.</li>
-                <li><strong>AppsFlyer</strong> para analítica y atribución (sujeto a tu consentimiento ATT en iOS).</li>
+                <li><strong>Apple App Store</strong> y <strong>Google Play</strong> para procesar los pagos.</li>
                 <li><strong>Google Gemini</strong> para análisis de imágenes y respuestas del asistente.</li>
+                <li><strong>Open Food Facts</strong> para buscar productos por código de barras (solo se envía el código).</li>
               </ul>
-              <p>Cada proveedor procesa datos conforme a su propia política de privacidad.</p>
+              <p>Cada proveedor procesa datos conforme a su propia política de privacidad. No vendemos tu información personal.</p>
             </div>
 
             <div class="section" id="p4">
               <div class="section__head">
                 <span class="section__num">04</span>
-                <h3>Permisos en iOS</h3>
+                <h3>Permisos en el teléfono</h3>
               </div>
               <ul>
                 <li><strong>Cámara y galería:</strong> para fotografiar o seleccionar imágenes de comidas y analizarlas con IA. Solo se accede cuando tú lo autorizas.</li>
-                <li><strong>Notificaciones:</strong> recordatorios opcionales de comidas y metas; puedes desactivarlos en Ajustes del sistema.</li>
-                <li><strong>Seguimiento (ATT):</strong> opcional; nos ayuda a medir campañas y mejorar la experiencia si aceptas.</li>
+                <li><strong>Micrófono y reconocimiento de voz:</strong> solo cuando tocas Dictar para describir una comida con la voz.</li>
+                <li><strong>Notificaciones:</strong> recordatorios opcionales de comidas y metas y mensajes del coach; puedes desactivarlos en la app o en los ajustes del teléfono.</li>
               </ul>
             </div>
 
@@ -855,7 +872,7 @@
           <header class="legal-doc__header">
             <div class="legal-doc__icon" aria-hidden="true">📜</div>
             <h2 class="legal-doc__title">Términos de servicio</h2>
-            <p class="legal-doc__subtitle">Condiciones de uso de AlimentAI en dispositivos Apple.</p>
+            <p class="legal-doc__subtitle">Condiciones de uso de AlimentAI en iPhone y Android.</p>
           </header>
           <div class="legal-doc__body">
             <p>Al descargar, registrarte o usar AlimentAI aceptas estos términos. Si no estás de acuerdo, no utilices la aplicación.</p>
@@ -881,8 +898,8 @@
                 <span class="section__num">03</span>
                 <h3>Suscripciones y pagos</h3>
               </div>
-              <p>Las funciones premium se facturan mediante suscripción auto-renovable de <strong>Apple App Store</strong>. El pago se carga a tu cuenta de Apple. La renovación es automática salvo que canceles al menos 24 horas antes del final del periodo vigente.</p>
-              <p>Gestiona o cancela tu suscripción en <strong>Ajustes → Apple ID → Suscripciones</strong> en tu iPhone. Puedes restaurar compras desde la app. Los reembolsos se rigen por las políticas de Apple.</p>
+              <p>Las funciones premium se facturan mediante suscripción auto-renovable de <strong>Apple App Store</strong> o <strong>Google Play</strong>. El pago se carga a tu cuenta de Apple o de Google. La renovación es automática salvo que canceles al menos 24 horas antes del final del periodo vigente.</p>
+              <p>Gestiona o cancela tu suscripción en tu iPhone en <strong>Ajustes → tu nombre → Suscripciones</strong>, o en Android en <strong>Google Play Store → Pagos y suscripciones → Suscripciones</strong>. Puedes restaurar compras desde la app. Los reembolsos se rigen por las políticas de Apple y de Google.</p>
             </div>
 
             <div class="section" id="t4">
@@ -915,7 +932,7 @@
     <footer class="footer">
       <div class="footer__card">
         <p class="footer__logo">Aliment<span>AI</span></p>
-        <p class="footer__text">Nutrición inteligente en tu bolsillo. Transparencia legal para App Store Connect y para ti.</p>
+        <p class="footer__text">Nutrición inteligente en tu bolsillo. Transparencia legal para App Store, Google Play y para ti.</p>
         <div class="footer__actions">
           <a class="btn btn--primary" href="mailto:soporte@alimentai.app">Contactar soporte</a>
           <a class="btn btn--ghost" href="#privacidad">Privacidad</a>
